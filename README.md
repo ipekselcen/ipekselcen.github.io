@@ -13,6 +13,8 @@ Live at: <https://ipekselcen.github.io>
 
 ## Local preview
 
+The site uses Ruby 3.3.13.
+
 ```bash
 bundle install
 bundle exec jekyll serve
