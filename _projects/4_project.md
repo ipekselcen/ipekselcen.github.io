@@ -74,18 +74,22 @@ The reanalysis finds somewhat more changed genes than the paper, in the same
 range and balance. The difference is expected from the newer genome annotation
 and a different quantification pipeline.
 
-<div class="row">
-  <div class="col-sm-5 mt-3 mt-md-0">
+<div class="row justify-content-center">
+  <div class="col-sm-6 mt-3 mt-md-0">
     {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_pca.png" class="img-fluid rounded z-depth-1" %}
-  </div>
-  <div class="col-sm-7 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_volcano.png" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  Left: samples separate by age on the first principal component (77% of the
-  variance). Right: each
-  dot is a gene; dashed lines mark the cutoffs (FDR &lt; 0.05, |log2FC| &gt; 1).
+  Samples separate by age on the first principal component (77% of the variance).
+</div>
+
+```plotly
+{% include h4k8ac-rnaseq/o4_P60_vs_P5_volcano.json %}
+```
+<div class="caption">
+  Each dot is a gene; hover over a dot to see its name. Dashed lines mark the
+  cutoffs (FDR &lt; 0.05, |log2FC| &gt; 1). Drag to zoom in; double-click to zoom
+  back out.
 </div>
 
 Gene set enrichment analysis (GSEA) uses every gene, not only the significant
@@ -112,17 +116,17 @@ are partly differentiating oligodendrocytes, so I treat this comparison as
 provisional. Unlike the O4+ cells, these were sorted directly from the brain,
 and here cell-cycle programs are lower in P60.
 
-<div class="row">
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/h4k8ac-rnaseq/pdgfra_P60_vs_P2_volcano.png" class="img-fluid rounded z-depth-1" %}
-  </div>
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/h4k8ac-rnaseq/pdgfra_P60_vs_P2_gsea_hallmark.png" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
+```plotly
+{% include h4k8ac-rnaseq/pdgfra_P60_vs_P2_volcano.json %}
+```
 <div class="caption">
-  Left: volcano plot, P60 vs P2. Right: Hallmark gene sets changed between P60
-  and P2 (adjusted p &lt; 0.05).
+  Each dot is a gene; hover over a dot to see its name. Dashed lines mark the
+  cutoffs (FDR &lt; 0.01, |log2FC| &gt; 1).
+</div>
+
+{% include figure.liquid loading="lazy" path="assets/img/h4k8ac-rnaseq/pdgfra_P60_vs_P2_gsea_hallmark.png" class="img-fluid rounded z-depth-1" %}
+<div class="caption">
+  Hallmark gene sets changed between P60 and P2 PDGFRα+ OPCs (adjusted p &lt; 0.05).
 </div>
 
 ## Limitations
