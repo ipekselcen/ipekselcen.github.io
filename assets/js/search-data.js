@@ -144,6 +144,11 @@ ninja.data = [{
           description: "H4K8ac ChIP-seq in adult and neonatal oligodendrocyte progenitor cells.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/3_project/";
+            },},{id: "projects-neonatal-vs-adult-opc-transcriptomes",
+          title: 'Neonatal vs Adult OPC Transcriptomes',
+          description: "An end-to-end RNA-seq reanalysis of Dansu, Selcen et al. 2024 on the current mouse genome.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_project/";
             },},{
         id: 'social-cv',
         title: 'CV',
