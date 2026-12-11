@@ -43,7 +43,7 @@ Pathway enrichment can help summarize patterns in a gene list. It does not show 
 
 ## Related work
 
-- [Dnmt1 knockout RNA-seq project](/projects/2_project/): a reanalysis of public data that is still in progress.
+- [Neonatal vs adult OPC transcriptomes](/projects/4_project/): an end-to-end RNA-seq reanalysis using these methods.
 - [RNA-seq tutorial repository]({{ page.github }}): the repository currently contains the early processing steps; the full analysis is not yet implemented.
 
 These notes are a starting point, not a ready-made protocol. For a real study, check the dataset documentation and the current documentation for each tool.

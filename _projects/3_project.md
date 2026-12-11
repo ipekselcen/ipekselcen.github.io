@@ -1,4 +1,5 @@
 ---
+published: false # hidden until the analysis is done
 layout: page
 title: H4K8ac ChIP-seq Analysis
 description: H4K8ac ChIP-seq in adult and neonatal oligodendrocyte progenitor cells.
