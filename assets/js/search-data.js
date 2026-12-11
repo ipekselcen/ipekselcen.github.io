@@ -134,16 +134,6 @@ ninja.data = [{
           description: "Notes on choosing and interpreting RNA-seq methods.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_project/";
-            },},{id: "projects-dnmt1-knockout-analysis",
-          title: 'Dnmt1 Knockout Analysis',
-          description: "RNA-seq analysis of public Dnmt1 knockout data from neonatal OPCs.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/2_project/";
-            },},{id: "projects-h4k8ac-chip-seq-analysis",
-          title: 'H4K8ac ChIP-seq Analysis',
-          description: "H4K8ac ChIP-seq in adult and neonatal oligodendrocyte progenitor cells.",
-          section: "Projects",handler: () => {
-              window.location.href = "/projects/3_project/";
             },},{id: "projects-neonatal-vs-adult-opc-transcriptomes",
           title: 'Neonatal vs Adult OPC Transcriptomes',
           description: "An end-to-end RNA-seq reanalysis of Dansu, Selcen et al. 2024 on the current mouse genome.",
