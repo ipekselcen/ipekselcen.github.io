@@ -30,7 +30,40 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-oncohistones-part-1-the-k27m-mutation",
+        },{id: "post-tet-enzymes-and-5hmc-in-dna-and-rna",
+        
+          title: "TET Enzymes and 5hmC in DNA and RNA",
+        
+        description: "What changes—and what does not—when we consider TET-mediated 5hmC on RNA as well as DNA.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/tet-enzymes-dna-rna-5hmc/";
+          
+        },
+      },{id: "post-rna-modifications-chromatin-and-splicing",
+        
+          title: "RNA Modifications, Chromatin, and Splicing",
+        
+        description: "A starting point for thinking about how RNA modifications connect with chromatin and RNA processing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/epitranscriptomics-chromatin-splicing/";
+          
+        },
+      },{id: "post-choosing-the-analysis-before-choosing-the-threshold",
+        
+          title: "Choosing the Analysis Before Choosing the Threshold",
+        
+        description: "Thoughts on experimental design, analysis choices, and why thresholds need context.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/choosing-rnaseq-chipseq-analysis/";
+          
+        },
+      },{id: "post-oncohistones-part-1-the-k27m-mutation",
         
           title: "Oncohistones, part 1: the K27M mutation",
         
