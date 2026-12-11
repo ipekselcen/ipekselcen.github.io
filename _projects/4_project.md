@@ -100,10 +100,13 @@ homeostasis, and lower fatty acid metabolism and oxidative phosphorylation.
 These O4+ cells were sorted and then expanded in culture before sequencing, so
 their cell-cycle programs reflect growth in culture rather than the brain.
 
-{% include figure.liquid loading="lazy" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_gsea_hallmark.png" class="img-fluid rounded z-depth-1" %}
+```plotly
+{% include h4k8ac-rnaseq/o4_P60_vs_P5_gsea_hallmark.json %}
+```
 <div class="caption">
   Hallmark gene sets changed between P60 and P5 O4+ OPCs (adjusted p &lt; 0.05).
-  Blue: higher in P60. Orange: lower in P60.
+  Slate blue: higher in P60. Clay: lower in P60. Hover over a bar to see its
+  leading-edge genes, the genes that drive the result.
 </div>
 
 ### PDGFRα+ OPCs, P60 vs P2
@@ -124,9 +127,12 @@ and here cell-cycle programs are lower in P60.
   cutoffs (FDR &lt; 0.01, |log2FC| &gt; 1).
 </div>
 
-{% include figure.liquid loading="lazy" path="assets/img/h4k8ac-rnaseq/pdgfra_P60_vs_P2_gsea_hallmark.png" class="img-fluid rounded z-depth-1" %}
+```plotly
+{% include h4k8ac-rnaseq/pdgfra_P60_vs_P2_gsea_hallmark.json %}
+```
 <div class="caption">
   Hallmark gene sets changed between P60 and P2 PDGFRα+ OPCs (adjusted p &lt; 0.05).
+  Hover over a bar to see its leading-edge genes.
 </div>
 
 ## Limitations
