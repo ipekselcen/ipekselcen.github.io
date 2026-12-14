@@ -76,12 +76,14 @@ and a different quantification pipeline.
 
 <style>
   /* Small figures that enlarge when the cursor is over them. */
-  .zoom-on-hover { transition: transform 0.25s ease; position: relative; z-index: 1; }
-  .zoom-on-hover:hover { transform: scale(2); z-index: 10; }
+  .zoom-on-hover { transition: transform 0.25s ease; transform-origin: top center; position: relative; z-index: 1; }
+  .zoom-on-hover:hover { transform: scale(1.8); z-index: 10; }
+  /* Interactive charts: a little narrower than the text, centred. */
+  pre.unloaded + div { max-width: 80%; margin: 0 auto; }
 </style>
 
 <div class="row justify-content-center">
-  <div class="col-6 col-md-4 mt-3 mt-md-0">
+  <div class="col-4 col-md-3 mt-3 mt-md-0">
     {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_pca.png" class="img-fluid rounded z-depth-1 zoom-on-hover" %}
   </div>
 </div>
@@ -111,8 +113,8 @@ their cell-cycle programs reflect growth in culture rather than the brain.
 {% include h4k8ac-rnaseq/o4_P60_vs_P5_gsea_hallmark.json %}
 ```
 <div class="caption">
-  Hallmark gene sets changed between P60 and P5 O4+ OPCs (adjusted p &lt; 0.05).
-  Navy: higher in P60. Red: lower in P60. Hover over a bar to see its
+  Hallmark gene sets changed between P60 and P5 O4+ OPCs (adjusted p &lt; 0.05):
+  the 10 strongest in each direction, 17 of 26. Navy: higher in P60. Red: lower in P60. Hover over a bar to see its
   leading-edge genes, the genes that drive the result.
 </div>
 
@@ -138,8 +140,29 @@ and here cell-cycle programs are lower in P60.
 {% include h4k8ac-rnaseq/pdgfra_P60_vs_P2_gsea_hallmark.json %}
 ```
 <div class="caption">
-  Hallmark gene sets changed between P60 and P2 PDGFRα+ OPCs (adjusted p &lt; 0.05).
-  Hover over a bar to see its leading-edge genes.
+  Hallmark gene sets changed between P60 and P2 PDGFRα+ OPCs (adjusted p &lt; 0.05):
+  the 10 strongest in each direction, 12 of 29. Hover over a bar to see its leading-edge genes.
+</div>
+
+### Cell-cycle genes go in opposite directions
+
+E2F targets, a set of 200 cell-cycle and DNA replication genes, is the
+strongest Hallmark result in both comparisons, but with opposite signs. In the
+cultured O4+ cells these genes are higher at P60; in the PDGFRα+ cells taken
+straight from the brain they are lower at P60, as expected for adult OPCs,
+which divide more slowly. Culture conditions can therefore reverse an in vivo
+age difference, which matters when interpreting the O4+ results.
+
+<div class="row justify-content-center">
+  <div class="col-md-10 mt-3 mt-md-0">
+    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/gsea_e2f_targets_enrichment.png" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  GSEA enrichment plots for Hallmark E2F targets. Genes are ranked from most
+  higher in P60 (left) to most lower in P60 (right); each tick is a gene of the
+  set. A peak on the left means the set is higher in P60, a dip on the right
+  means it is lower.
 </div>
 
 ## Limitations
