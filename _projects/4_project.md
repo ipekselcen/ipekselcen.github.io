@@ -74,13 +74,20 @@ The reanalysis finds somewhat more changed genes than the paper, in the same
 range and balance. The difference is expected from the newer genome annotation
 and a different quantification pipeline.
 
+<style>
+  /* Small figures that enlarge when the cursor is over them. */
+  .zoom-on-hover { transition: transform 0.25s ease; position: relative; z-index: 1; }
+  .zoom-on-hover:hover { transform: scale(2); z-index: 10; }
+</style>
+
 <div class="row justify-content-center">
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_pca.png" class="img-fluid rounded z-depth-1" %}
+  <div class="col-6 col-md-4 mt-3 mt-md-0">
+    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_pca.png" class="img-fluid rounded z-depth-1 zoom-on-hover" %}
   </div>
 </div>
 <div class="caption">
   Samples separate by age on the first principal component (77% of the variance).
+  Hover over the plot to enlarge it.
 </div>
 
 ```plotly
@@ -105,7 +112,7 @@ their cell-cycle programs reflect growth in culture rather than the brain.
 ```
 <div class="caption">
   Hallmark gene sets changed between P60 and P5 O4+ OPCs (adjusted p &lt; 0.05).
-  Slate blue: higher in P60. Clay: lower in P60. Hover over a bar to see its
+  Navy: higher in P60. Red: lower in P60. Hover over a bar to see its
   leading-edge genes, the genes that drive the result.
 </div>
 
