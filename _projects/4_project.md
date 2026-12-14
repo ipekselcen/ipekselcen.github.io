@@ -28,10 +28,11 @@ independent, fully reproducible pipeline.
 
 | Comparison | Cells | Samples | Source |
 |---|---|---|---|
-| Adult vs neonatal | O4+ OPCs, P60 vs P5, sorted and expanded in culture | untreated, 2 vs 3 | GSE263808 |
-| Adult vs neonatal | PDGFRα+ OPCs, P60 vs P2, sorted directly from the brain | 3 vs 3 | GSE122446, GSE66047 |
+| Adult vs neonatal | O4+ OPCs, P60 vs P5, sorted and expanded in culture | untreated, 2 vs 3 | [GSE263808](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263808) [1] |
+| Adult vs neonatal | PDGFRα+ OPCs, P60 vs P2, sorted directly from the brain | 3 vs 3 | P60: [GSE122446](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122446) [3]; P2: [GSE66047](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66047) [2] |
 
-All data are public on GEO. Every sample and its accession is listed in the
+All data are public on GEO; the original studies are listed under
+[References](#references). Every sample and its accession is listed in the
 [sample sheet](https://github.com/ipekselcen/opc-h4k8ac-reanalysis/blob/main/config/samples_rnaseq.tsv).
 
 ## Approach
@@ -177,3 +178,53 @@ comparison does not have this problem: both ages were processed together.
 
 All scripts, environments and the sample sheet are in the
 [GitHub repository]({{ page.github }}).
+
+## References
+
+**Data**
+
+1. Dansu DK\*, Selcen I\*, Sauma S, Prentice E, Huang D, Li M, Moyon S, Casaccia P.
+   Histone H4 acetylation differentially modulates proliferation in adult
+   oligodendrocyte progenitors. *J Cell Biol* 223(11):e202308064 (2024).
+   [doi:10.1083/jcb.202308064](https://doi.org/10.1083/jcb.202308064).
+   O4+ OPC RNA-seq, GEO GSE263808. \*Co-first authors.
+2. Moyon S, Huynh JL, Dutta D, *et al.*, Casaccia P. Functional characterization
+   of DNA methylation in the oligodendrocyte lineage. *Cell Rep* 15(4):748–760
+   (2016). [doi:10.1016/j.celrep.2016.03.060](https://doi.org/10.1016/j.celrep.2016.03.060).
+   P2 PDGFRα+ OPC and P18 OL RNA-seq, GEO GSE66047.
+3. Moyon S, Frawley R, Marechal D, *et al.*, Casaccia P. TET1-mediated DNA
+   hydroxymethylation regulates adult remyelination in mice. *Nat Commun*
+   12:3359 (2021). [doi:10.1038/s41467-021-23735-3](https://doi.org/10.1038/s41467-021-23735-3).
+   P60 PDGFRα+ OPC and P60 OL RNA-seq, GEO GSE122446.
+
+**Methods and resources**
+
+4. Mudge JM, *et al.* GENCODE 2025: reference gene annotation for human and
+   mouse. *Nucleic Acids Res* 53(D1):D966–D975 (2025).
+   [doi:10.1093/nar/gkae1078](https://doi.org/10.1093/nar/gkae1078). Release M39 used.
+5. Chen S, *et al.* fastp: an ultra-fast all-in-one FASTQ preprocessor.
+   *Bioinformatics* 34(17):i884–i890 (2018).
+   [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560).
+6. Patro R, *et al.* Salmon provides fast and bias-aware quantification of
+   transcript expression. *Nat Methods* 14(4):417–419 (2017).
+   [doi:10.1038/nmeth.4197](https://doi.org/10.1038/nmeth.4197).
+7. Soneson C, Love MI, Robinson MD. Differential analyses for RNA-seq:
+   transcript-level estimates improve gene-level inferences. *F1000Res* 4:1521
+   (2015). [doi:10.12688/f1000research.7563.2](https://doi.org/10.12688/f1000research.7563.2).
+8. Love MI, Huber W, Anders S. Moderated estimation of fold change and
+   dispersion for RNA-seq data with DESeq2. *Genome Biol* 15(12):550 (2014).
+   [doi:10.1186/s13059-014-0550-8](https://doi.org/10.1186/s13059-014-0550-8).
+9. Korotkevich G, *et al.* Fast gene set enrichment analysis. *bioRxiv* (2016).
+   [doi:10.1101/060012](https://doi.org/10.1101/060012).
+10. Liberzon A, *et al.* The Molecular Signatures Database (MSigDB) hallmark
+    gene set collection. *Cell Syst* 1(6):417–425 (2015).
+    [doi:10.1016/j.cels.2015.12.004](https://doi.org/10.1016/j.cels.2015.12.004).
+11. Castanza AS, *et al.* Extending support for mouse data in the Molecular
+    Signatures Database (MSigDB). *Nat Methods* 20(11):1619–1620 (2023).
+    [doi:10.1038/s41592-023-02014-7](https://doi.org/10.1038/s41592-023-02014-7).
+12. Gene Ontology Consortium. The Gene Ontology knowledgebase in 2023.
+    *Genetics* 224(1):iyad031 (2023).
+    [doi:10.1093/genetics/iyad031](https://doi.org/10.1093/genetics/iyad031).
+13. Ewels P, *et al.* MultiQC: summarize analysis results for multiple tools
+    and samples in a single report. *Bioinformatics* 32(19):3047–3048 (2016).
+    [doi:10.1093/bioinformatics/btw354](https://doi.org/10.1093/bioinformatics/btw354).
