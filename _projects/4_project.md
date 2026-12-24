@@ -60,8 +60,10 @@ for lipid pathways (cholesterol, fatty acids, myelin lipids):
         in that sample's own expression list (0 = lowest, 1 = highest)
 ```
 
-Adapters were trimmed because up to half of the reads contained them, and salmon
-does not clip them by default. Salmon was chosen because it fits in 16 GB of
+All 26 samples passed quality control: salmon assigned 80–97% of reads to
+transcripts, from 36 to 91 million read pairs per sample (per-sample table in
+the repository). Adapters were trimmed because up to half of the reads
+contained them, and salmon does not clip them by default. Salmon was chosen because it fits in 16 GB of
 memory. The full scripts, with pinned tool
 versions, are in the [repository]({{ page.github }}).
 
@@ -115,7 +117,8 @@ their cell-cycle programs reflect growth in culture rather than the brain.
 ### PDGFRα+ OPCs, P60 vs P2
 
 This comparison finds about ten times more changed genes: 4,852 higher and
-5,381 lower in P60 (FDR &lt; 0.01, |log2FC| &gt; 1). The P60 samples have almost
+5,381 lower in P60 (FDR &lt; 0.01, |log2FC| &gt; 1), against 2,747 and 4,366 in
+the paper. The P60 samples have almost
 no Pdgfra or Cspg4 (under 2 TPM, against 90–360 at P2) and two to five times
 more Plp1. Together with the batch problem below, this suggests the P60 cells
 are partly differentiating oligodendrocytes, so I treat this comparison as
