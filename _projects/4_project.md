@@ -135,7 +135,8 @@ and here cell-cycle programs are lower in P60.
 ```
 <div class="caption">
   Hallmark gene sets changed between P60 and P2 PDGFRα+ OPCs (adjusted p &lt; 0.05):
-  the 10 strongest in each direction, 12 of 29. Hover over a bar to see its leading-edge genes.
+  the 10 strongest in each direction, 12 of 29. Lavender: higher in P60. Green: lower in P60.
+  Hover over a bar to see its leading-edge genes.
 </div>
 
 ### Cell-cycle genes go in opposite directions
