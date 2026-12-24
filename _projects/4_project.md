@@ -82,22 +82,9 @@ range and balance. The difference is expected from the newer genome annotation
 and a different quantification pipeline.
 
 <style>
-  /* Small figures that enlarge when the cursor is over them. */
-  .zoom-on-hover { transition: transform 0.25s ease; transform-origin: top center; position: relative; z-index: 1; }
-  .zoom-on-hover:hover { transform: scale(1.8); z-index: 10; }
   /* Interactive charts: a little narrower than the text, centred. */
   pre.unloaded + div { max-width: 80%; margin: 0 auto; }
 </style>
-
-<div class="row justify-content-center">
-  <div class="col-4 col-md-3 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/o4_P60_vs_P5_pca.png" class="img-fluid rounded z-depth-1 zoom-on-hover" %}
-  </div>
-</div>
-<div class="caption">
-  Samples separate by age on the first principal component (77% of the variance).
-  Hover over the plot to enlarge it.
-</div>
 
 ```plotly
 {% include h4k8ac-rnaseq/o4_P60_vs_P5_volcano.json %}
