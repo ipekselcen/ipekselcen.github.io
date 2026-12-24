@@ -30,6 +30,7 @@ independent, fully reproducible pipeline.
 |---|---|---|---|
 | Adult vs neonatal | O4+ OPCs, P60 vs P5, sorted and expanded in culture | untreated, 2 vs 3 | [GSE263808](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE263808) [1] |
 | Adult vs neonatal | PDGFRα+ OPCs, P60 vs P2, sorted directly from the brain | 3 vs 3 | P60: [GSE122446](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122446) [3]; P2: [GSE66047](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66047) [2] |
+| OPC vs oligodendrocyte | PDGFRα+ OPCs, P2, vs Plp1-GFP+ oligodendrocytes (OLs), P18, both sorted directly from the brain | 3 vs 3 | [GSE66047](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66047) [2] |
 
 All data are public on GEO; the original studies are listed under
 [References](#references). Every sample and its accession is listed in the
@@ -52,6 +53,11 @@ for each comparison (PDGFRα+ P60 vs P2, O4+ P60 vs P5):
     save the gene table and volcano plot
     rank all genes by the DESeq2 statistic and run GSEA
         on MSigDB Hallmark and GO Biological Process sets       # fgsea
+
+for lipid pathways (cholesterol, fatty acids, myelin lipids):
+    GSEA within each clean comparison (O4+ age; P2 OPC vs P18 OL)
+    score each sample: average rank of the pathway's genes
+        in that sample's own expression list (0 = lowest, 1 = highest)
 ```
 
 Adapters were trimmed because up to half of the reads contained them, and salmon
@@ -165,6 +171,56 @@ age difference, which matters when interpreting the O4+ results.
   set. A peak on the left means the set is higher in P60, a dip on the right
   means it is lower.
 </div>
+
+### Lipid programs
+
+Myelin is about 70% lipid by dry weight, so oligodendrocytes have to make cholesterol and
+specialised lipids on a large scale. I scored six lipid pathways, each a short
+list of well-known enzymes and transporters, in every sample. The score is the
+average rank of the pathway's genes within that sample's own expression list, so
+it can be compared across studies: a batch effect that shifts all genes together
+does not change ranks.
+
+<div class="row justify-content-center">
+  <div class="col-md-10 mt-3 mt-md-0">
+    {% include figure.liquid loading="eager" path="assets/img/h4k8ac-rnaseq/lipid_pathway_scores.png" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  Lipid pathway scores per sample. PDGFRα+ OPCs and OLs were sorted directly
+  from the brain; O4+ OPCs were sorted and expanded in culture.
+</div>
+
+**Becoming an oligodendrocyte means building lipids.** From P2 OPCs to P18 OLs
+(one study), cholesterol synthesis, fatty acid synthesis and the myelin
+galactolipid enzymes all rise (GSEA NES 2.4, 1.6 and 2.1). Ugt8a, which makes
+galactocerebroside, goes from about 1,000 to 3,400 TPM, and Aspa from 5 to 380.
+Fatty acid breakdown does not rise.
+
+**Cultured O4+ OPCs keep the myelin-lipid program off.** At both ages, the
+myelin lipid enzymes (Ugt8a, Fa2h, Gal3st1, Elovl7) are about 10- to 60-fold lower in
+O4+ OPCs than in brain-sorted PDGFRα+ OPCs, even though O4 normally marks a
+later stage. Instead, the cultured cells express high levels of cholesterol
+export genes: Apoe is about nine times higher at P5 and three times higher at P60. In the brain, astrocytes supply
+cholesterol through ApoE; OPCs grown alone may take on that role. Culture
+appears to reshape lipid handling more than age does. Effects this large are
+unlikely to be technical, but the two groups differ in study, age (P2 vs P5)
+and culture, so smaller differences between them should not be over-read.
+
+**Adult O4+ OPCs look cholesterol-hungry.** Compared with neonatal O4+ OPCs,
+adult cells express more cholesterol synthesis genes (Hmgcr, Sqle, Dhcr24) and
+the uptake receptor Ldlr (2.4-fold), and less of the export genes Apoe, Abca1
+and Abcg1. Synthesis and uptake are switched on by SREBP2 when cholesterol in
+the cell runs low; export is switched on by LXR when it is in excess. Both
+point the same way: the cells sense a shortfall, consistent with higher
+cholesterol demand rather than build-up, and fatty acid oxidation is also
+lower. Adult O4+ cells were also dividing more in culture, and dividing cells
+need cholesterol for new membrane, so this may reflect their growth state.
+
+Cholesterol synthesis and histone acetylation both draw on acetyl-CoA. Whether
+acetyl-CoA links the adult cells' metabolism to their higher H4K8ac is an open
+question that these data raise but cannot answer: they measure transcripts, not
+cholesterol or metabolite levels.
 
 ## Limitations
 
