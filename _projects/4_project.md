@@ -48,6 +48,7 @@ for each comparison (PDGFRα+ P60 vs P2, O4+ P60 vs P5):
     add transcript counts up to genes                            # tximport
     keep genes with ≥ 10 reads in as many samples as the smaller group
     test adult vs neonatal                                       # DESeq2
+    shrink noisy fold changes of low-count genes toward zero     # apeglm
     call a gene changed if FDR < 0.01 (PDGFRα+) or 0.05 (O4+)
         and |log2FC| > 1                                         # as in the paper
     save the gene table and volcano plot
@@ -77,11 +78,13 @@ cleaner of the two comparisons.
 | | Higher in P60 | Lower in P60 |
 |---|---|---|
 | Dansu, Selcen et al. 2024 (mm10) | 401 | 420 |
-| This reanalysis (mm39) | 493 | 540 |
+| This reanalysis (mm39) | 357 | 374 |
 
-The reanalysis finds somewhat more changed genes than the paper, in the same
-range and balance. The difference is expected from the newer genome annotation
-and a different quantification pipeline.
+The reanalysis finds a similar number of changed genes, with the same balance
+between up and down. It uses shrunken fold changes, which are more
+conservative for genes with few reads; without shrinkage it finds 493 and 540.
+Remaining differences are expected from the newer genome annotation and a
+different quantification pipeline.
 
 <style>
   /* Interactive charts: a little narrower than the text, centred. */
@@ -116,9 +119,9 @@ their cell-cycle programs reflect growth in culture rather than the brain.
 
 ### PDGFRα+ OPCs, P60 vs P2
 
-This comparison finds about ten times more changed genes: 4,852 higher and
-5,381 lower in P60 (FDR &lt; 0.01, |log2FC| &gt; 1), against 2,747 and 4,366 in
-the paper. The P60 samples have almost
+This comparison finds more than ten times as many changed genes: 4,748 higher
+and 5,290 lower in P60 (FDR &lt; 0.01, |log2FC| &gt; 1), against 2,747 and 4,366
+in the paper. The P60 samples have almost
 no Pdgfra or Cspg4 (under 2 TPM, against 90–360 at P2) and two to five times
 more Plp1. Together with the batch problem below, this suggests the P60 cells
 are partly differentiating oligodendrocytes, so I treat this comparison as
@@ -200,7 +203,7 @@ and culture, so smaller differences between them should not be over-read.
 
 **Adult O4+ OPCs look cholesterol-hungry.** Compared with neonatal O4+ OPCs,
 adult cells express more cholesterol synthesis genes (Hmgcr, Sqle, Dhcr24) and
-the uptake receptor Ldlr (2.4-fold), and less of the export genes Apoe, Abca1
+the uptake receptor Ldlr (2.3-fold), and less of the export genes Apoe, Abca1
 and Abcg1. Synthesis and uptake are switched on by SREBP2 when cholesterol in
 the cell runs low; export is switched on by LXR when it is in excess. Both
 point the same way: the cells sense a shortfall, consistent with higher
